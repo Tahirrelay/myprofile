@@ -273,7 +273,7 @@ export default function PortfolioPage() {
             <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
               <span className="text-xs text-gray-400 font-medium">Web Game</span>
               <a
-                href="https://ludo-royal.vercel.app/"
+                href="https://royal-ludo-client.vercel.app/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition"
