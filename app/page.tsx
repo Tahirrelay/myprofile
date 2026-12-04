@@ -298,7 +298,7 @@ export default function Home() {
             <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Featured Projects</h2>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
             {/* Project 1 */}
             <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
               <div>
@@ -357,6 +357,93 @@ export default function Home() {
               <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
                 <span className="text-xs text-gray-400 font-medium">Web App</span>
                 <a href="https://cafe-website-ochre-ten.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
+                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
+                </a>
+              </div>
+            </div>
+
+            {/* Project 4: Fork & Flame */}
+            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
+              <div>
+                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-orange-50 via-white to-rose-100 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-lg">
+                      <FaBriefcase size={24} />
+                    </div>
+                    <h4 className="font-bold text-gray-800">Fork &amp; Flame</h4>
+                    <p className="mt-1 text-[10px] font-medium text-gray-500">Restaurant Website</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Restaurant Website</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Fork &amp; Flame</h3>
+                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
+                  A React-based restaurant website showcasing the Fork &amp; Flame brand and its online presence.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <span className="text-xs text-gray-400 font-medium">Web Application</span>
+                <a href="https://react-project-website-cafe.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
+                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
+                </a>
+              </div>
+            </div>
+
+            {/* Project 5: Office CRM */}
+            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
+              <div>
+                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-blue-50 via-white to-indigo-100 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg">
+                      <FaBriefcase size={24} />
+                    </div>
+                    <h4 className="font-bold text-gray-800">Office CRM</h4>
+                    <p className="mt-1 text-[10px] font-medium text-gray-500">Tasks / Projects / Employees</p>
+                  </div>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 mb-2">
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Task Management</span>
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Employee Records</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Office CRM</h3>
+                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
+                  An office CRM for assigning tasks to employees, tracking project details, and managing employee records.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <span className="text-xs text-gray-400 font-medium">Business CRM</span>
+                <a href="https://office-crm-first1.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
+                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
+                </a>
+              </div>
+            </div>
+
+            {/* Project 6: Ludo Royal */}
+            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
+              <div>
+                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-purple-50 via-white to-amber-100 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg">
+                      <FaCube size={24} />
+                    </div>
+                    <h4 className="font-bold text-gray-800">Ludo Royal</h4>
+                    <p className="mt-1 text-[10px] font-medium text-gray-500">Classic Board Game</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
+                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Ludo Game</span>
+                </div>
+                <h3 className="text-xl font-bold text-gray-900 mb-2">Ludo Royal</h3>
+                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
+                  A digital Ludo game experience built around the classic board game.
+                </p>
+              </div>
+              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+                <span className="text-xs text-gray-400 font-medium">Web Game</span>
+                <a href="https://ludo-royal.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
                   <span>Live Demo</span> <FaExternalLinkAlt size={10} />
                 </a>
               </div>
