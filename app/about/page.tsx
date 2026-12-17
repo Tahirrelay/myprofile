@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { FaUser, FaGraduationCap, FaBriefcase, FaCode, FaArrowRight, FaDownload } from "react-icons/fa";
+import { FaUser, FaGraduationCap, FaBriefcase, FaCode, FaArrowRight, FaDownload, FaLightbulb } from "react-icons/fa";
 import { SiReact, SiNodedotjs, SiJavascript, SiCplusplus, SiSqlite, SiThreedotjs, SiNextdotjs } from "react-icons/si";
 
 export default function AboutPage() {
@@ -130,11 +130,13 @@ export default function AboutPage() {
                 <FaGraduationCap />
               </div>
               <span className="text-xs font-bold text-blue-600 bg-blue-50 px-3 py-1 rounded-full border border-blue-100">Education</span>
-              <h3 className="text-xl font-bold text-gray-900 mt-3 mb-2">BS in Software Engineering</h3>
-              <p className="text-xs text-gray-500 mb-4">Completed graduation with comprehensive focus on software architecture, algorithms, and web systems.</p>
+              <h3 className="text-xl font-bold text-gray-900 mt-3 mb-2">Iqra University</h3>
+              <p className="text-sm font-semibold text-gray-700 mb-1">Karachi, Pakistan</p>
+              <p className="text-xs text-gray-500 mb-2">Bachelor of Science in Software Engineering</p>
+              <p className="text-xs font-bold text-blue-600">2022 - 2025</p>
             </div>
             <div className="pt-4 border-t border-gray-100 text-xs text-gray-600 font-medium">
-              🎓 Official degree qualification & certification processing
+              Graduate
             </div>
           </div>
 
@@ -161,10 +163,10 @@ export default function AboutPage() {
             <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
               <FaCode size={18} />
             </div>
-            <h3 className="text-xl font-bold text-gray-900">Technical Expertise & Tech Stack</h3>
+            <h3 className="text-xl font-bold text-gray-900">Skills</h3>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
               <SiReact className="text-cyan-500 text-2xl mb-2" />
               <span className="text-xs font-bold text-gray-700">React.js</span>
@@ -175,7 +177,7 @@ export default function AboutPage() {
             </div>
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
               <SiJavascript className="text-yellow-500 text-2xl mb-2" />
-              <span className="text-xs font-bold text-gray-700">JavaScript</span>
+              <span className="text-xs font-bold text-gray-700">JavaScript &amp; HTML</span>
             </div>
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
               <SiNodedotjs className="text-green-600 text-2xl mb-2" />
@@ -183,15 +185,31 @@ export default function AboutPage() {
             </div>
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
               <SiThreedotjs className="text-gray-800 text-2xl mb-2" />
-              <span className="text-xs font-bold text-gray-700">Three.js</span>
+              <span className="text-xs font-bold text-gray-700">Agile Methodology</span>
             </div>
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
               <SiCplusplus className="text-blue-600 text-2xl mb-2" />
-              <span className="text-xs font-bold text-gray-700">C++</span>
+              <span className="text-xs font-bold text-gray-700">Java &amp; Python</span>
             </div>
             <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
               <SiSqlite className="text-blue-500 text-2xl mb-2" />
-              <span className="text-xs font-bold text-gray-700">SQL & DB</span>
+              <span className="text-xs font-bold text-gray-700">PostgreSQL &amp; MySQL</span>
+            </div>
+            <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
+              <FaCode className="text-blue-600 text-2xl mb-2" />
+              <span className="text-xs font-bold text-gray-700">User Interface Design</span>
+            </div>
+            <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
+              <FaLightbulb className="text-amber-500 text-2xl mb-2" />
+              <span className="text-xs font-bold text-gray-700">Problem Solving</span>
+            </div>
+            <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
+              <FaUser className="text-blue-600 text-2xl mb-2" />
+              <span className="text-xs font-bold text-gray-700">Communication &amp; Teamwork</span>
+            </div>
+            <div className="p-4 bg-gray-50 rounded-2xl border border-gray-100 text-center flex flex-col items-center justify-center">
+              <FaBriefcase className="text-purple-600 text-2xl mb-2" />
+              <span className="text-xs font-bold text-gray-700">Process Management</span>
             </div>
           </div>
         </section>

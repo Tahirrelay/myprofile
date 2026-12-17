@@ -215,7 +215,41 @@ export default function PortfolioPage() {
             </div>
           </div>
 
-          {/* Project 5: Office CRM */}
+          {/* Project 5: Mulberry */}
+          <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
+            <div>
+              <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-emerald-50 via-white to-lime-100 flex items-center justify-center">
+                <div className="text-center">
+                  <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg">
+                    <FaCube size={24} />
+                  </div>
+                  <h4 className="font-bold text-gray-800">Mulberry</h4>
+                  <p className="mt-1 text-[10px] font-medium text-gray-500">Modern Web Platform</p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2 mb-2">
+                <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
+                <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Responsive UI</span>
+              </div>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">Mulberry</h3>
+              <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
+                A polished, responsive web experience featuring a modern interface and streamlined user interactions.
+              </p>
+            </div>
+            <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
+              <span className="text-xs text-gray-400 font-medium">Web Application</span>
+              <a
+                href="https://mulberry-gules.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition"
+              >
+                <span>Live Demo</span> <FaExternalLinkAlt size={10} />
+              </a>
+            </div>
+          </div>
+
+          {/* Project 6: Office CRM */}
           <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
             <div>
               <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-blue-50 via-white to-indigo-100 flex items-center justify-center">
