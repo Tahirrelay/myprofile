@@ -43,6 +43,7 @@ const projects = [
   {
     title: "Mulberry Estate",
     type: "Real Estate",
+    image: "/mulberry-preview.webp",
     description: "A polished, responsive real-estate web experience with streamlined interactions.",
     tech: "React · Responsive UI",
     link: "https://mulberry-estate-iota.vercel.app/",
@@ -50,6 +51,7 @@ const projects = [
   {
     title: "Office CRM",
     type: "Business CRM",
+    image: "/office-crm-preview.webp",
     description: "Task assignment, project tracking and employee records in one workspace.",
     tech: "CRM · Dashboard",
     link: "https://office-crm-first1.vercel.app/",
@@ -57,13 +59,15 @@ const projects = [
   {
     title: "Ludo Royal",
     type: "Web Game",
+    image: "/ludo-preview.webp",
     description: "A digital interpretation of the classic board game built for the web.",
     tech: "React · Game",
-    link: "https://ludo-royal.vercel.app/",
+    link: "https://royal-ludo-client.vercel.app/",
   },
   {
     title: "AZYRO Perfume",
     type: "E-commerce",
+    image: "/azyro-preview.webp",
     description: "A premium fragrance storefront showcasing curated collections and the AZYRO brand story.",
     tech: "Product catalog · Responsive UI",
     link: "https://azyro-perfume-website-build.vercel.app/",
