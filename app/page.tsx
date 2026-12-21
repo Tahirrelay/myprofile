@@ -61,6 +61,13 @@ const projects = [
     tech: "React · Game",
     link: "https://ludo-royal.vercel.app/",
   },
+  {
+    title: "AZYRO Perfume",
+    type: "E-commerce",
+    description: "A premium fragrance storefront showcasing curated collections and the AZYRO brand story.",
+    tech: "Product catalog · Responsive UI",
+    link: "https://azyro-perfume-website-build.vercel.app/",
+  },
 ];
 
 export default function Home() {
