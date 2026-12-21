@@ -1,550 +1,491 @@
 'use client';
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { 
-  FaUser, FaBriefcase, FaSmile, FaDownload, FaArrowRight, 
-  FaCode, FaLightbulb, FaGraduationCap, FaLaptopCode, FaServer, 
-  FaCube, FaCheckCircle, FaExternalLinkAlt, FaPhoneAlt, FaEnvelope, 
-  FaLinkedin, FaPaperPlane 
+import {
+  FaArrowRight,
+  FaCheckCircle,
+  FaDownload,
+  FaEnvelope,
+  FaExternalLinkAlt,
+  FaLinkedin,
+  FaPhoneAlt,
+  FaServer,
+  FaCode,
+  FaCube,
+  FaBriefcase,
 } from "react-icons/fa";
-import { SiReact, SiNodedotjs, SiJavascript, SiCplusplus, SiSqlite, SiThreedotjs } from "react-icons/si";
+
+const projects = [
+  {
+    title: "Aexus Studios",
+    type: "3D Architecture",
+    image: "/aexus.jfif",
+    description: "An immersive web platform for 3D architectural rendering and design visualization.",
+    tech: "Next.js · Tailwind",
+    link: "https://aexus-studio.vercel.app/",
+  },
+  {
+    title: "Leather 3D Configurator",
+    type: "Interactive 3D",
+    image: "/configurator.jfif",
+    description: "A WebGL customizer for exploring colors, materials and sizes in real time.",
+    tech: "Three.js · React",
+    link: "https://leather-configurator.vercel.app/",
+  },
+  {
+    title: "Mexican Street Tacos",
+    type: "Restaurant",
+    image: "/cafe.jfif",
+    description: "A vibrant restaurant platform with dynamic menus and franchise information.",
+    tech: "React · Tailwind",
+    link: "https://cafe-website-ochre-ten.vercel.app/",
+  },
+  {
+    title: "Mulberry Estate",
+    type: "Real Estate",
+    description: "A polished, responsive real-estate web experience with streamlined interactions.",
+    tech: "React · Responsive UI",
+    link: "https://mulberry-estate-iota.vercel.app/",
+  },
+  {
+    title: "Office CRM",
+    type: "Business CRM",
+    description: "Task assignment, project tracking and employee records in one workspace.",
+    tech: "CRM · Dashboard",
+    link: "https://office-crm-first1.vercel.app/",
+  },
+  {
+    title: "Ludo Royal",
+    type: "Web Game",
+    description: "A digital interpretation of the classic board game built for the web.",
+    tech: "React · Game",
+    link: "https://ludo-royal.vercel.app/",
+  },
+];
 
 export default function Home() {
   const [submitted, setSubmitted] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: -100, y: -100 });
-
-  const handleWindowMouseMove = (e: React.MouseEvent) => {
-    setMousePosition({ x: e.clientX, y: e.clientY });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    e.currentTarget.style.setProperty("--mouse-x", `${x}px`);
-    e.currentTarget.style.setProperty("--mouse-y", `${y}px`);
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
 
   return (
-    <div 
-      onMouseMove={handleWindowMouseMove}
-      className="bg-[#f0f5fc] text-gray-800 min-h-screen font-sans selection:bg-blue-600 selection:text-white relative overflow-hidden"
-    >
-      
-      {/* Cursor-following TH Watermark (T: Black, H: Blue) */}
-      <div 
-        className="fixed pointer-events-none z-50 font-black text-7xl md:text-9xl tracking-tighter transition-transform duration-75 ease-out select-none flex"
-        style={{
-          transform: `translate(${mousePosition.x + 20}px, ${mousePosition.y + 20}px)`,
-        }}
-      >
-        <span className="text-black/15">T</span>
-        <span className="text-blue-600/20">H</span>
-      </div>
+    <main className="site">
+      <header className="header">
+        <a href="#intro" className="identity" aria-label="Tahir Hussain home">
+          <strong>Tahir Hussain</strong>
+          <span>Full-stack developer</span>
+        </a>
+        <nav aria-label="Primary navigation">
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#portfolio">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a className="header-cta" href="#contact">
+          Let&apos;s talk <FaArrowRight />
+        </a>
+      </header>
+
+      <section id="intro" className="hero">
+        <div className="hero-copy">
+          <p className="kicker">FULL-STACK WEB DEVELOPER</p>
+          <h1>
+            Building clear,
+            <em> purposeful digital</em>
+            experiences.
+          </h1>
+          <p className="hero-lede">
+            I turn ideas into clean, responsive applications with thoughtful interfaces
+            and reliable back-end systems.
+          </p>
+          <div className="hero-actions">
+            <a className="button button-dark" href="#portfolio">
+              View selected work <FaArrowRight />
+            </a>
+            <a className="button button-light" href="/Tahir%20Hussain%20-%20CV.pdf" download>
+              <FaDownload /> Download CV
+            </a>
+          </div>
+          <p className="availability"><span /> Available for freelance work</p>
+        </div>
+
+        <div className="hero-portrait">
+          <img src="/profile.png" alt="Tahir Hussain" />
+          <div className="portrait-label">
+            <span>Karachi</span>
+            <strong>PK</strong>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="section about-section">
+        <div className="section-label">
+          <span>01</span>
+          <p>WHY WORK WITH ME</p>
+        </div>
+        <div className="about-heading">
+          <h2>Practical experience.<br /><em>A product-minded perspective.</em></h2>
+        </div>
+        <div className="about-copy">
+          <p>
+            I am a full-stack web application developer specializing in JavaScript,
+            React, Node.js and SQL. I build accessible interfaces, RESTful APIs and
+            dependable systems that improve the user experience.
+          </p>
+          <p>
+            I combine front-end detail, back-end logic and agile collaboration to deliver
+            maintainable work that solves real problems.
+          </p>
+        </div>
+        <div className="value-grid">
+          <article>
+            <FaCode />
+            <h3>Clean Development</h3>
+            <p>Maintainable code, consistent structure and dependable systems.</p>
+          </article>
+          <article>
+            <FaServer />
+            <h3>Full-Stack Delivery</h3>
+            <p>Responsive interfaces, APIs and database-backed applications.</p>
+          </article>
+          <article>
+            <FaCube />
+            <h3>Interactive Experiences</h3>
+            <p>Modern 3D and WebGL experiences that remain clear and usable.</p>
+          </article>
+          <article>
+            <FaBriefcase />
+            <h3>Team Collaboration</h3>
+            <p>Agile processes, Git workflows and clear communication.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="services" className="section services-section">
+        <div className="section-label">
+          <span>02</span>
+          <p>WHAT I OFFER</p>
+        </div>
+        <div className="services-heading">
+          <h2>A focused approach,<br /><em>from idea to deployment.</em></h2>
+          <p>
+            Every project starts with understanding the goal, then translating it into
+            a clear interface and reliable implementation.
+          </p>
+        </div>
+        <div className="services-list">
+          <article>
+            <span>01</span>
+            <h3>Full-Stack Development</h3>
+            <p>React, Next.js, Node.js, REST APIs and database architecture.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Front-End Engineering</h3>
+            <p>Responsive, accessible interfaces with clean component systems.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>3D Web Experiences</h3>
+            <p>Immersive product viewers and interactive scenes using Three.js.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="portfolio" className="section portfolio-section">
+        <div className="section-label">
+          <span>03</span>
+          <p>SELECTED WORK</p>
+        </div>
+        <div className="portfolio-heading">
+          <h2>Projects built to<br /><em>make an impact.</em></h2>
+          <a href="#contact">Start a project <FaArrowRight /></a>
+        </div>
+        <div className="project-grid">
+          {projects.map((project, index) => (
+            <article className="project-card" key={project.title}>
+              <div className={`project-image ${project.image ? "" : "project-placeholder"}`}>
+                {project.image ? (
+                  <img src={project.image} alt="" />
+                ) : (
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                )}
+                <b>{String(index + 1).padStart(2, "0")}</b>
+              </div>
+              <div className="project-info">
+                <p>{project.type}</p>
+                <h3>{project.title}</h3>
+                <span>{project.tech}</span>
+                <div className="project-bottom">
+                  <p>{project.description}</p>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title}`}>
+                    <FaExternalLinkAlt />
+                  </a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section id="experience" className="section experience-section">
+        <div className="section-label">
+          <span>04</span>
+          <p>EXPERIENCE</p>
+        </div>
+        <div className="experience-layout">
+          <div className="experience-heading">
+            <h2>Where I&apos;ve<br /><em>made an impact.</em></h2>
+          </div>
+          <article className="experience-card">
+            <div className="experience-meta">
+              <p>April 2025 - Current</p>
+              <p>Karachi, Pakistan</p>
+            </div>
+            <h3>Full Stack Developer</h3>
+            <h4>Aexus Studio</h4>
+            <ul>
+              <li>Developed full-stack applications using JavaScript, React and Node.js.</li>
+              <li>Designed and implemented RESTful APIs for front-end and back-end systems.</li>
+              <li>Collaborated through agile sprints, daily stand-ups and retrospectives.</li>
+              <li>Managed version control with Git for reliable team collaboration.</li>
+            </ul>
+          </article>
+        </div>
+        <div className="resume-grid">
+          <article>
+            <p>Education</p>
+            <h3>BS Software Engineering</h3>
+            <span>Iqra University · 2022 - 2025</span>
+          </article>
+          <article>
+            <p>Languages</p>
+            <h3>English &amp; Urdu</h3>
+            <span>B1 Intermediate · C1 Advanced</span>
+          </article>
+          <article>
+            <p>Core skills</p>
+            <h3>React · Node.js · SQL</h3>
+            <span>JavaScript · Java · Python · Supabase</span>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" className="section contact-section">
+        <div className="section-label">
+          <span>05</span>
+          <p>GET IN TOUCH</p>
+        </div>
+        <div className="contact-layout">
+          <div>
+            <h2>Have a project<br /><em>in mind?</em></h2>
+            <p>Tell me what you are building. I will get back to you as soon as possible.</p>
+          </div>
+          {submitted ? (
+            <div className="success">
+              <FaCheckCircle />
+              <h3>Message prepared</h3>
+              <p>Thank you for reaching out.</p>
+              <button onClick={() => setSubmitted(false)}>Send another</button>
+            </div>
+          ) : (
+            <form onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
+              <label>
+                <span>Your name</span>
+                <input required type="text" placeholder="John Doe" />
+              </label>
+              <label>
+                <span>Email address</span>
+                <input required type="email" placeholder="john@example.com" />
+              </label>
+              <label>
+                <span>Message</span>
+                <textarea required rows={5} placeholder="Tell me about your project..." />
+              </label>
+              <button type="submit">Send message <FaArrowRight /></button>
+            </form>
+          )}
+        </div>
+        <div className="contact-links">
+          <a href="mailto:tahiralone2233@gmail.com"><FaEnvelope /><span><small>Email</small>tahiralone2233@gmail.com</span></a>
+          <a href="tel:03112208853"><FaPhoneAlt /><span><small>Phone</small>0311 2208853</span></a>
+          <a href="https://www.linkedin.com/in/tahir-hussain-8747233b2/" target="_blank" rel="noopener noreferrer"><FaLinkedin /><span><small>LinkedIn</small>View profile</span></a>
+        </div>
+        <footer>
+          <p>© {new Date().getFullYear()} Tahir Hussain</p>
+          <a href="#intro">Back to top <FaArrowRight /></a>
+        </footer>
+      </section>
 
       <style jsx global>{`
-        html {
-          scroll-behavior: smooth;
+        :root {
+          --cream: #f3f0e8;
+          --paper: #faf8f2;
+          --ink: #17191d;
+          --muted: #696960;
+          --gold: #c89a57;
+          --line: #d8d4c8;
         }
-        
-        /* Torch / Spotlight Card Effect */
-        .torch-card {
-          position: relative;
-          overflow: hidden;
-          isolation: isolate;
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body { margin: 0; background: var(--cream); color: var(--ink); font-family: Arial, Helvetica, sans-serif; }
+        ::selection { background: var(--gold); color: white; }
+        .site { min-height: 100vh; overflow: hidden; }
+        .header { position: fixed; z-index: 100; top: 0; left: 0; right: 0; height: 92px; display: grid; grid-template-columns: 280px 1fr 180px; align-items: center; padding: 0 38px; background: rgba(243,240,232,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+        .identity { color: var(--ink); text-decoration: none; display: flex; flex-direction: column; }
+        .identity strong { font-family: Georgia, serif; font-size: 26px; font-style: italic; font-weight: 700; }
+        .identity span { margin-top: 3px; color: var(--gold); font-size: 8px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; }
+        .header nav { display: flex; justify-content: center; gap: 28px; }
+        .header nav a { color: var(--ink); text-decoration: none; font-family: Georgia, serif; font-size: 14px; }
+        .header-cta { justify-self: end; display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 700; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
+        .header-cta svg { width: 10px; }
+        .hero { min-height: 100svh; padding-top: 92px; display: grid; grid-template-columns: 51% 49%; background: var(--cream); }
+        .hero-copy { align-self: center; padding: 60px 8% 50px 38px; }
+        .kicker { margin: 0 0 28px; color: var(--gold); font-size: 10px; font-weight: 800; letter-spacing: .22em; }
+        .hero h1 { max-width: 720px; margin: 0; font-size: clamp(60px, 6.2vw, 96px); line-height: .91; letter-spacing: -.065em; }
+        .hero h1 em { display: block; color: var(--gold); font-family: Georgia, serif; font-weight: 400; }
+        .hero-lede { max-width: 500px; margin: 32px 0 26px; color: #45463f; font-size: 20px; line-height: 1.55; }
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 0 18px; text-decoration: none; font-size: 12px; font-weight: 800; }
+        .button-dark { background: var(--ink); color: white; }
+        .button-light { border: 1px solid #aaa897; color: var(--ink); }
+        .button svg { width: 11px; }
+        .availability { margin-top: 30px; display: flex; align-items: center; gap: 8px; color: #77776d; font-size: 11px; }
+        .availability span { width: 7px; height: 7px; border-radius: 50%; background: #71905a; }
+        .hero-portrait { position: relative; min-height: 650px; overflow: hidden; background: #1e2430; }
+        .hero-portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; filter: saturate(.82) contrast(1.03); }
+        .portrait-label { position: absolute; right: 0; bottom: 45px; width: 118px; height: 118px; display: grid; place-items: center; align-content: center; background: var(--cream); color: var(--ink); }
+        .portrait-label span { font-family: Georgia, serif; font-size: 12px; }
+        .portrait-label strong { margin-top: 3px; color: var(--gold); font-size: 15px; }
+        .section { position: relative; padding: 120px 38px; border-top: 1px solid var(--line); background: var(--cream); }
+        .section-label { position: absolute; left: 38px; top: 124px; width: 150px; display: flex; gap: 12px; }
+        .section-label span { color: var(--gold); font-family: Georgia, serif; font-size: 13px; }
+        .section-label p { margin: 2px 0 0; font-size: 8px; font-weight: 800; letter-spacing: .16em; }
+        .about-section, .services-section, .portfolio-section, .experience-section, .contact-section { padding-left: 220px; }
+        .about-heading h2, .services-heading h2, .portfolio-heading h2, .experience-heading h2, .contact-layout h2 { margin: 0; font-size: clamp(48px, 5.8vw, 82px); line-height: .94; letter-spacing: -.055em; }
+        .about-heading h2 em, .services-heading h2 em, .portfolio-heading h2 em, .experience-heading h2 em, .contact-layout h2 em { color: var(--gold); font-family: Georgia, serif; font-weight: 400; }
+        .about-copy { max-width: 920px; margin: 44px 0 70px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; color: #4f5048; font-size: 17px; line-height: 1.75; }
+        .value-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .value-grid article { min-height: 220px; padding: 28px 24px; border-right: 1px solid var(--line); }
+        .value-grid article:last-child { border-right: 0; }
+        .value-grid svg { color: var(--gold); font-size: 21px; margin-bottom: 55px; }
+        .value-grid h3 { margin: 0 0 10px; font-family: Georgia, serif; font-size: 18px; }
+        .value-grid p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+        .services-section { background: var(--ink); color: white; }
+        .services-section .section-label p { color: #c8c5ba; }
+        .services-heading { display: grid; grid-template-columns: 2fr 1fr; align-items: end; gap: 50px; }
+        .services-heading p { max-width: 380px; color: #bbbbae; font-size: 15px; line-height: 1.7; }
+        .services-list { margin-top: 70px; border-top: 1px solid #3e403f; }
+        .services-list article { min-height: 145px; display: grid; grid-template-columns: 80px 1fr 1fr; align-items: center; border-bottom: 1px solid #3e403f; }
+        .services-list span { color: var(--gold); font-family: Georgia, serif; }
+        .services-list h3 { margin: 0; font-family: Georgia, serif; font-size: 28px; }
+        .services-list p { margin: 0; color: #aaa; line-height: 1.6; font-size: 13px; }
+        .portfolio-heading { display: flex; align-items: end; justify-content: space-between; }
+        .portfolio-heading a { display: flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 5px; font-size: 12px; font-weight: 700; }
+        .portfolio-heading a svg { width: 9px; }
+        .project-grid { margin-top: 64px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+        .project-card { border: 1px solid var(--line); background: var(--paper); }
+        .project-image { position: relative; height: 340px; overflow: hidden; background: #ddd8ca; }
+        .project-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+        .project-card:hover .project-image img { transform: scale(1.025); }
+        .project-placeholder { display: grid; place-items: center; background: linear-gradient(135deg, #d9d1bd, #ede9de); }
+        .project-placeholder span { color: rgba(23,25,29,.16); font-family: Georgia, serif; font-size: 130px; }
+        .project-image b { position: absolute; right: 14px; top: 14px; min-width: 42px; height: 42px; display: grid; place-items: center; border-radius: 50%; background: var(--cream); font-family: Georgia, serif; font-size: 11px; }
+        .project-info { min-height: 245px; padding: 26px; }
+        .project-info > p { margin: 0 0 18px; color: var(--gold); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; }
+        .project-info h3 { margin: 0 0 8px; font-family: Georgia, serif; font-size: 28px; }
+        .project-info > span { color: var(--muted); font-size: 10px; }
+        .project-bottom { margin-top: 25px; display: grid; grid-template-columns: 1fr 44px; align-items: end; border-top: 1px solid var(--line); padding-top: 18px; }
+        .project-bottom p { max-width: 430px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+        .project-bottom a { width: 40px; height: 40px; display: grid; place-items: center; justify-self: end; border: 1px solid var(--line); border-radius: 50%; color: var(--ink); }
+        .project-bottom a svg { width: 12px; }
+        .experience-layout { display: grid; grid-template-columns: 38% 62%; }
+        .experience-heading { padding-right: 40px; }
+        .experience-card { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 28px 0; }
+        .experience-meta { display: flex; justify-content: space-between; color: var(--muted); font-size: 10px; }
+        .experience-card h3 { margin: 28px 0 4px; font-family: Georgia, serif; font-size: 34px; }
+        .experience-card h4 { margin: 0 0 24px; color: var(--gold); font-size: 13px; }
+        .experience-card ul { display: grid; gap: 12px; margin: 0; padding-left: 18px; color: #55574f; font-size: 13px; line-height: 1.55; }
+        .experience-card li::marker { color: var(--gold); }
+        .resume-grid { margin-top: 60px; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+        .resume-grid article { min-height: 170px; padding: 28px 24px 28px 0; border-right: 1px solid var(--line); }
+        .resume-grid article:not(:first-child) { padding-left: 24px; }
+        .resume-grid article:last-child { border-right: 0; }
+        .resume-grid p { color: var(--gold); font-size: 9px; font-weight: 800; text-transform: uppercase; letter-spacing: .15em; }
+        .resume-grid h3 { margin: 28px 0 8px; font-family: Georgia, serif; font-size: 20px; }
+        .resume-grid span { color: var(--muted); font-size: 11px; }
+        .contact-section { background: var(--ink); color: white; }
+        .contact-section .section-label p { color: #bbbbae; }
+        .contact-layout { display: grid; grid-template-columns: 42% 58%; border-bottom: 1px solid #3e403f; }
+        .contact-layout > div:first-child { padding: 10px 40px 50px 0; }
+        .contact-layout > div:first-child > p { max-width: 420px; color: #bbbbae; line-height: 1.7; }
+        .contact-layout form { display: grid; gap: 18px; padding: 0 0 50px 50px; border-left: 1px solid #3e403f; }
+        .contact-layout label { display: grid; gap: 8px; color: #bbbbae; font-size: 10px; }
+        .contact-layout input, .contact-layout textarea { width: 100%; border: 1px solid #4b4d48; background: #20221f; color: white; padding: 14px 16px; outline: none; font: 13px Arial, sans-serif; resize: none; }
+        .contact-layout input:focus, .contact-layout textarea:focus { border-color: var(--gold); }
+        .contact-layout form button { height: 50px; border: 0; background: var(--cream); color: var(--ink); display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+        .success { min-height: 380px; display: grid; place-items: center; align-content: center; text-align: center; border-left: 1px solid #3e403f; }
+        .success svg { color: var(--gold); font-size: 38px; }
+        .success p { color: #bbbbae; }
+        .success button { border: 1px solid #5a5c55; background: transparent; color: white; padding: 12px 18px; }
+        .contact-links { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid #3e403f; }
+        .contact-links a { min-height: 110px; display: flex; align-items: center; gap: 16px; padding: 20px 24px 20px 0; color: white; text-decoration: none; border-right: 1px solid #3e403f; }
+        .contact-links a:last-child { border-right: 0; padding-left: 24px; }
+        .contact-links a:nth-child(2) { padding-left: 24px; }
+        .contact-links svg { color: var(--gold); }
+        .contact-links span { display: flex; flex-direction: column; gap: 6px; font-size: 12px; }
+        .contact-links small { color: #888b82; font-size: 9px; text-transform: uppercase; }
+        footer { height: 100px; display: flex; align-items: end; justify-content: space-between; padding-bottom: 25px; color: #888b82; font-size: 10px; }
+        footer a { display: flex; align-items: center; gap: 8px; color: #888b82; text-decoration: none; }
+        footer a svg { width: 9px; }
+
+        @media (max-width: 900px) {
+          .header { height: 72px; grid-template-columns: 1fr auto; padding: 0 18px; }
+          .identity strong { font-size: 20px; }
+          .header nav { display: none; }
+          .header-cta { font-size: 11px; }
+          .hero { min-height: auto; grid-template-columns: 1fr; padding-top: 72px; }
+          .hero-copy { min-height: 520px; align-content: end; padding: 80px 18px 45px; }
+          .hero h1 { font-size: clamp(48px, 15vw, 74px); }
+          .hero-lede { font-size: 16px; }
+          .hero-portrait { min-height: 520px; }
+          .section { padding: 82px 18px; }
+          .section-label { position: static; width: auto; margin-bottom: 32px; }
+          .about-section, .services-section, .portfolio-section, .experience-section, .contact-section { padding-left: 18px; }
+          .about-heading h2, .services-heading h2, .portfolio-heading h2, .experience-heading h2, .contact-layout h2 { font-size: clamp(42px, 13vw, 64px); }
+          .about-copy { grid-template-columns: 1fr; gap: 12px; }
+          .value-grid { grid-template-columns: 1fr 1fr; }
+          .value-grid article:nth-child(2) { border-right: 0; }
+          .value-grid article { border-bottom: 1px solid var(--line); }
+          .services-heading { grid-template-columns: 1fr; }
+          .services-list article { grid-template-columns: 50px 1fr; padding: 24px 0; }
+          .services-list p { grid-column: 2; margin-top: 12px; }
+          .portfolio-heading { align-items: end; }
+          .project-grid { grid-template-columns: 1fr; }
+          .project-image { height: 280px; }
+          .experience-layout { grid-template-columns: 1fr; gap: 32px; }
+          .resume-grid { grid-template-columns: 1fr; }
+          .resume-grid article, .resume-grid article:not(:first-child) { min-height: 140px; border-right: 0; border-bottom: 1px solid var(--line); padding: 24px 0; }
+          .contact-layout { grid-template-columns: 1fr; }
+          .contact-layout form, .success { border-left: 0; border-top: 1px solid #3e403f; padding: 30px 0 50px; }
+          .contact-layout > div:first-child { padding-right: 0; }
+          .contact-links { grid-template-columns: 1fr; }
+          .contact-links a, .contact-links a:nth-child(2), .contact-links a:last-child { border-right: 0; border-bottom: 1px solid #3e403f; padding: 20px 0; }
         }
 
-        .torch-card::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          background: radial-gradient(
-            300px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-            rgba(249, 115, 22, 0.65), 
-            rgba(234, 88, 12, 0.2) 40%,
-            transparent 70%
-          );
-          opacity: 0;
-          transition: opacity 0.2s ease-in-out;
-          pointer-events: none;
-          z-index: 10;
-        }
-
-        .torch-card:hover::before {
-          opacity: 1;
+        @media (max-width: 520px) {
+          .hero-copy { min-height: 500px; }
+          .hero-actions { align-items: stretch; flex-direction: column; }
+          .button { width: 100%; }
+          .hero-portrait { min-height: 470px; }
+          .portrait-label { width: 90px; height: 90px; }
+          .value-grid { grid-template-columns: 1fr; }
+          .value-grid article { border-right: 0; }
+          .portfolio-heading { display: block; }
+          .portfolio-heading a { width: max-content; margin-top: 25px; }
+          .project-image { height: 220px; }
+          .project-info { min-height: 230px; }
         }
       `}</style>
-
-      {/* Main Wrapper */}
-      <div className="max-w-7xl mx-auto px-6 py-6 relative z-10">
-        
-       {/* Navbar */}
-        <header className="flex justify-between items-center py-4 mb-10 sticky top-4 z-50 bg-[#f0f5fc]/80 backdrop-blur-md px-4 rounded-2xl border border-blue-100 shadow-sm">
-          <a href="#" className="flex items-center gap-2 text-blue-600 font-bold text-xl tracking-wider">
-            <div className="bg-gradient-to-b from-white to-blue-50 border border-blue-200 px-3 py-1.5 rounded-xl text-blue-600 shadow-sm">TH</div>
-            <span>Tahir Hussain</span>
-          </a>
-          
-          <nav className="hidden md:flex gap-3">
-            <a href="#" onMouseMove={handleMouseMove} className="torch-card relative px-4 py-2 rounded-xl font-medium text-xs text-white bg-gradient-to-b from-blue-500 to-blue-700 shadow-sm">Home</a>
-            <a href="#about" onMouseMove={handleMouseMove} className="torch-card relative px-4 py-2 rounded-xl font-medium text-xs text-gray-600 bg-white border border-gray-200">About</a>
-            <a href="#services" onMouseMove={handleMouseMove} className="torch-card relative px-4 py-2 rounded-xl font-medium text-xs text-gray-600 bg-white border border-gray-200">Services</a>
-            <a href="#portfolio" onMouseMove={handleMouseMove} className="torch-card relative px-4 py-2 rounded-xl font-medium text-xs text-gray-600 bg-white border border-gray-200">Portfolio</a>
-            <a href="#contact" onMouseMove={handleMouseMove} className="torch-card relative px-4 py-2 rounded-xl font-medium text-xs text-gray-600 bg-white border border-gray-200">Contact</a>
-          </nav>
-
-          <a href="#contact" onMouseMove={handleMouseMove} className="torch-card relative px-5 py-2 rounded-xl font-medium text-xs text-white bg-gradient-to-b from-blue-600 to-blue-800 shadow-md flex items-center gap-2">
-            <span>Hire Me</span> <FaArrowRight size={10} />
-          </a>
-        </header>
-
-        {/* 1. HERO SECTION */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4 mb-20">
-          <div className="lg:col-span-6 z-10">
-            <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-4 shadow-sm">
-              <span>👋</span> Hi, I am
-            </div>
-            <h1 className="text-4xl md:text-6xl font-black text-gray-900 mb-2 tracking-tight">
-              Tahir Hussain
-            </h1>
-            <h2 className="text-2xl md:text-3xl font-bold text-blue-600 mb-4">
-              Full Stack Developer
-            </h2>
-            <p className="text-gray-600 text-sm md:text-base mb-8 max-w-lg leading-relaxed">
-              I build modern web applications with clean code, creative solutions and a passion for technology. Turning ideas into powerful digital experiences.
-            </p>
-
-            <div className="flex flex-wrap gap-4 mb-10">
-              <a href="#contact" onMouseMove={handleMouseMove} className="torch-card relative px-8 py-3.5 rounded-2xl font-medium text-sm text-white bg-gradient-to-b from-blue-500 to-blue-700 shadow-[0_6px_20px_rgba(37,99,235,0.3)] border-t border-blue-400 flex items-center gap-2">
-                <span>Hire Me</span> <FaArrowRight size={12} />
-              </a>
-             <a 
-              href="/Tahir cv.pdf" 
-              download="Tahir_Hussain_CV.pdf"
-              onMouseMove={handleMouseMove} 
-              className="torch-card relative px-8 py-3.5 rounded-2xl font-medium text-sm text-gray-700 bg-gradient-to-b from-white to-gray-100 shadow-[0_6px_20px_rgba(0,0,0,0.05)] border border-gray-200 flex items-center gap-2"
-            >
-              <FaDownload size={13} className="text-blue-600" /> 
-              <span>Download CV</span>
-            </a>
-            </div>
-
-            {/* Tech Stack Icons */}
-            <div className="grid grid-cols-6 gap-3 max-w-md pt-2">
-              <div onMouseMove={handleMouseMove} className="torch-card flex flex-col items-center justify-center p-2.5 bg-white rounded-2xl shadow-sm border border-blue-50">
-                <SiReact className="text-cyan-500 text-xl mb-1" />
-                <span className="text-[10px] text-gray-500 font-medium">React</span>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card flex flex-col items-center justify-center p-2.5 bg-white rounded-2xl shadow-sm border border-blue-50">
-                <SiNodedotjs className="text-green-600 text-xl mb-1" />
-                <span className="text-[10px] text-gray-500 font-medium">Node.js</span>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card flex flex-col items-center justify-center p-2.5 bg-white rounded-2xl shadow-sm border border-blue-50">
-                <SiJavascript className="text-yellow-500 text-xl mb-1" />
-                <span className="text-[10px] text-gray-500 font-medium">JS</span>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card flex flex-col items-center justify-center p-2.5 bg-white rounded-2xl shadow-sm border border-blue-50">
-                <SiCplusplus className="text-blue-600 text-xl mb-1" />
-                <span className="text-[10px] text-gray-500 font-medium">C++</span>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card flex flex-col items-center justify-center p-2.5 bg-white rounded-2xl shadow-sm border border-blue-50">
-                <SiSqlite className="text-blue-500 text-xl mb-1" />
-                <span className="text-[10px] text-gray-500 font-medium">SQL</span>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card flex flex-col items-center justify-center p-2.5 bg-white rounded-2xl shadow-sm border border-blue-50">
-                <SiThreedotjs className="text-gray-800 text-xl mb-1" />
-                <span className="text-[10px] text-gray-500 font-medium">3D</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 flex justify-center lg:justify-end relative">
-            <div onMouseMove={handleMouseMove} className="torch-card relative w-full max-w-[560px] h-[480px] md:h-[540px] flex items-center justify-center bg-white border border-blue-100 rounded-3xl p-2 shadow-xl overflow-hidden">
-              <img 
-                src="/profile.png" 
-                alt="Tahir Hussain" 
-                className="absolute inset-0 w-full h-full object-cover rounded-2xl"
-              />
-              <div className="absolute top-4 right-4 z-30 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl shadow-lg border border-blue-100 rotate-3 text-xs font-bold text-gray-800">
-                Let's Build <span className="text-blue-600">Something Great</span> ✨
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Stats Bar */}
-        <section onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 mb-20 shadow-xl border border-blue-100 grid grid-cols-1 md:grid-cols-4 gap-6 items-center">
-          <div className="flex items-center gap-4 px-4">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl border border-blue-100"><FaUser /></div>
-            <div><h3 className="text-2xl font-bold text-gray-900">5+</h3><p className="text-xs text-gray-500">Years of Experience</p></div>
-          </div>
-          <div className="flex items-center gap-4 px-4 border-l border-gray-100">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl border border-blue-100"><FaBriefcase /></div>
-            <div><h3 className="text-2xl font-bold text-gray-900">20+</h3><p className="text-xs text-gray-500">Projects Completed</p></div>
-          </div>
-          <div className="flex items-center gap-4 px-4 border-l border-gray-100">
-            <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl border border-blue-100"><FaSmile /></div>
-            <div><h3 className="text-2xl font-bold text-gray-900">80+</h3><p className="text-xs text-gray-500">Happy Clients</p></div>
-          </div>
-          <div className="flex justify-center">
-            <a href="#contact" onMouseMove={handleMouseMove} className="torch-card w-full text-center py-3 px-6 rounded-2xl font-medium text-sm text-white bg-gradient-to-b from-blue-500 to-blue-700 shadow-md border-t border-blue-400">Get in Touch</a>
-          </div>
-        </section>
-
-        {/* 2. ABOUT SECTION */}
-        <div id="about" className="pt-10 mb-20">
-          <div className="text-center py-8 mb-6">
-            <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-              <FaUser size={12} /> Discover Me
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">About Me</h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div onMouseMove={handleMouseMove} className="torch-card lg:col-span-5 bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex items-center gap-6">
-              <img src="/profile.png" alt="Tahir Hussain" className="w-28 h-28 object-cover rounded-2xl border border-blue-100"/>
-              <div>
-                <h3 className="text-xl font-bold text-gray-900">Tahir Hussain</h3>
-                <p className="text-xs text-blue-600 font-semibold mt-1">Full Stack & 3D Web Dev</p>
-              </div>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100"><FaCode size={18} /></div>
-                <div><h4 className="font-bold text-gray-900 text-sm mb-1">Clean Code</h4><p className="text-xs text-gray-500">Writing maintainable and efficient code.</p></div>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100"><FaLightbulb size={18} /></div>
-                <div><h4 className="font-bold text-gray-900 text-sm mb-1">Creative UI</h4><p className="text-xs text-gray-500">Turning abstract ideas into digital reality.</p></div>
-              </div>
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-sm border border-gray-100 flex flex-col justify-between">
-                <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4 border border-blue-100"><FaGraduationCap size={18} /></div>
-                <div><h4 className="font-bold text-gray-900 text-sm mb-1">Fast Learner</h4><p className="text-xs text-gray-500">Always exploring new modern frameworks.</p></div>
-              </div>
-            </div>
-          </div>
-
-          <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-8 mt-6 shadow-xl border border-blue-100">
-            <p className="text-gray-600 text-sm md:text-base leading-relaxed">
-              I'm Tahir Hussain, a passionate Full Stack Developer with a strong foundation in web technologies and a keen interest in building scalable and user-friendly applications. I enjoy solving real-world problems and continuously improving my skills in modern technologies like React, Next.js, and Three.js.
-            </p>
-          </div>
-        </div>
-
-        {/* 3. SERVICES SECTION */}
-        <div id="services" className="pt-10 mb-20">
-          <div className="text-center py-8 mb-6">
-            <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-              <FaLaptopCode size={12} /> What I Offer
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">My Services</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-8 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl border border-blue-100 mb-6 shadow-sm"><FaCode /></div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Full Stack Web Dev</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">Building end-to-end modern web apps using React.js, Next.js, and Node.js with secure database architecture.</p>
-              </div>
-              <ul className="space-y-2.5 pt-4 border-t border-gray-100 text-xs text-gray-600 font-medium">
-                <li className="flex items-center gap-2"><FaCheckCircle className="text-blue-600" /> Custom UI/UX Design</li>
-                <li className="flex items-center gap-2"><FaCheckCircle className="text-blue-600" /> RESTful APIs & Backend</li>
-              </ul>
-            </div>
-
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-8 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl border border-blue-100 mb-6 shadow-sm"><FaCube /></div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">3D Web Experiences</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">Transforming standard web pages into immersive platforms by integrating Three.js, React Three Fiber, and WebGL.</p>
-              </div>
-              <ul className="space-y-2.5 pt-4 border-t border-gray-100 text-xs text-gray-600 font-medium">
-                <li className="flex items-center gap-2"><FaCheckCircle className="text-blue-600" /> 3D Product Viewers</li>
-                <li className="flex items-center gap-2"><FaCheckCircle className="text-blue-600" /> Custom Simulations</li>
-              </ul>
-            </div>
-
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-8 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl border border-blue-100 mb-6 shadow-sm"><FaServer /></div>
-                <h3 className="text-xl font-bold text-gray-900 mb-3">Backend Architecture</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">Designing robust server-side infrastructures, secure authentication, and handling high-performance queries.</p>
-              </div>
-              <ul className="space-y-2.5 pt-4 border-t border-gray-100 text-xs text-gray-600 font-medium">
-                <li className="flex items-center gap-2"><FaCheckCircle className="text-blue-600" /> Express & Node.js</li>
-                <li className="flex items-center gap-2"><FaCheckCircle className="text-blue-600" /> Secure Databases</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* 4. PORTFOLIO SECTION */}
-        <div id="portfolio" className="pt-10 mb-20">
-          <div className="text-center py-8 mb-6">
-            <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-              <FaBriefcase size={12} /> My Recent Work
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Featured Projects</h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {/* Project 1 */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 relative group">
-                  <img src="/aexus.jfif" alt="Aexus Studios" className="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Next.js</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Tailwind</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Aexus Studios</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">An immersive web platform for 3D architectural rendering and design visualization agency.</p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Production</span>
-                <a href="https://aexus-studio.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-
-            {/* Project 2 */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 relative group">
-                  <img src="/configurator.jfif" alt="Leather 3D Configurator" className="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Three.js / WebGL</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Leather 3D Configurator</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">An interactive WebGL 3D customizer allowing users to modify shearling jacket colors and check sizes.</p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Interactive 3D</span>
-                <a href="https://leather-configurator.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-
-            {/* Project 3 */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 relative group">
-                  <img src="/cafe.jfif" alt="Mexican Street Tacos" className="w-full h-full object-cover group-hover:scale-105 transition duration-300"/>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Frontend UI</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Tailwind</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Mexican Street Tacos</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">A vibrant restaurant and cafe platform featuring dynamic menus and franchise information.</p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Web App</span>
-                <a href="https://cafe-website-ochre-ten.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-
-            {/* Project 4: Fork & Flame */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-orange-50 via-white to-rose-100 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-600 text-white shadow-lg">
-                      <FaBriefcase size={24} />
-                    </div>
-                    <h4 className="font-bold text-gray-800">Fork &amp; Flame</h4>
-                    <p className="mt-1 text-[10px] font-medium text-gray-500">Restaurant Website</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Restaurant Website</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Fork &amp; Flame</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
-                  A React-based restaurant website showcasing the Fork &amp; Flame brand and its online presence.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Web Application</span>
-                <a href="https://react-project-website-cafe.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-
-            {/* Project 5: Mulberry */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-emerald-50 via-white to-lime-100 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-600 text-white shadow-lg">
-                      <FaCube size={24} />
-                    </div>
-                    <h4 className="font-bold text-gray-800">Mulberry</h4>
-                    <p className="mt-1 text-[10px] font-medium text-gray-500">Modern Web Platform</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Responsive UI</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Mulberry</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
-                  A polished, responsive web experience featuring a modern interface and streamlined user interactions.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Web Application</span>
-                <a href="https://mulberry-gules.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-
-            {/* Project 6: Office CRM */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-blue-50 via-white to-indigo-100 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-lg">
-                      <FaBriefcase size={24} />
-                    </div>
-                    <h4 className="font-bold text-gray-800">Office CRM</h4>
-                    <p className="mt-1 text-[10px] font-medium text-gray-500">Tasks / Projects / Employees</p>
-                  </div>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Task Management</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Employee Records</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Office CRM</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
-                  An office CRM for assigning tasks to employees, tracking project details, and managing employee records.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Business CRM</span>
-                <a href="https://office-crm-first1.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-
-            {/* Project 6: Ludo Royal */}
-            <div onMouseMove={handleMouseMove} className="torch-card bg-white rounded-3xl p-6 shadow-xl border border-blue-100 flex flex-col justify-between">
-              <div>
-                <div className="h-48 rounded-2xl overflow-hidden mb-6 border border-gray-100 bg-gradient-to-br from-purple-50 via-white to-amber-100 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-600 text-white shadow-lg">
-                      <FaCube size={24} />
-                    </div>
-                    <h4 className="font-bold text-gray-800">Ludo Royal</h4>
-                    <p className="mt-1 text-[10px] font-medium text-gray-500">Classic Board Game</p>
-                  </div>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">React</span>
-                  <span className="text-[10px] font-semibold bg-blue-50 text-blue-600 px-2.5 py-1 rounded-md border border-blue-100">Ludo Game</span>
-                </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">Ludo Royal</h3>
-                <p className="text-gray-600 text-xs md:text-sm leading-relaxed mb-6">
-                  A digital Ludo game experience built around the classic board game.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-gray-100 flex items-center justify-between">
-                <span className="text-xs text-gray-400 font-medium">Web Game</span>
-                <a href="https://ludo-royal.vercel.app/" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 hover:text-blue-800 bg-blue-50 px-4 py-2 rounded-xl border border-blue-100 transition">
-                  <span>Live Demo</span> <FaExternalLinkAlt size={10} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* 5. CONTACT SECTION */}
-        <div id="contact" className="pt-10 mb-10">
-          <div className="text-center py-8 mb-6">
-            <div className="inline-flex items-center gap-2 bg-blue-100 border border-blue-200 text-blue-700 px-4 py-1.5 rounded-full text-xs font-semibold mb-3 shadow-sm">
-              <FaEnvelope size={12} /> Get in Touch
-            </div>
-            <h2 className="text-3xl md:text-4xl font-black text-gray-900 tracking-tight">Let's Start a Conversation</h2>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-5 space-y-4">
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex items-center gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg border border-blue-100 shrink-0"><FaPhoneAlt /></div>
-                <div><h4 className="text-xs text-gray-400 font-semibold uppercase mb-1">Phone Number</h4><a href="tel:03112208853" className="text-gray-900 font-bold text-sm hover:text-blue-600">0311 2208853</a></div>
-              </div>
-
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex items-center gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg border border-blue-100 shrink-0"><FaEnvelope /></div>
-                <div><h4 className="text-xs text-gray-400 font-semibold uppercase mb-1">Email Address</h4><a href="mailto:tahiralone2233@gmail.com" className="text-gray-900 font-bold text-xs hover:text-blue-600 break-all">tahiralone2233@gmail.com</a></div>
-              </div>
-
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex items-center gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg border border-blue-100 shrink-0"><FaLinkedin /></div>
-                <div><h4 className="text-xs text-gray-400 font-semibold uppercase mb-1">LinkedIn Profile</h4><a href="https://www.linkedin.com/in/tahir-hussain-8747233b2/" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold text-xs hover:underline">View Profile ↗</a></div>
-              </div>
-
-              <div onMouseMove={handleMouseMove} className="torch-card bg-white p-6 rounded-3xl shadow-xl border border-blue-100 flex items-center gap-5">
-                <div className="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg border border-blue-100 shrink-0"><FaBriefcase /></div>
-                <div><h4 className="text-xs text-gray-400 font-semibold uppercase mb-1">Upwork Freelance</h4><a href="https://www.upwork.com/freelancers/~01553e3a7d41723ffb?mp_source=share" target="_blank" rel="noopener noreferrer" className="text-blue-600 font-bold text-xs hover:underline">Hire on Upwork ↗</a></div>
-              </div>
-            </div>
-
-            <div onMouseMove={handleMouseMove} className="torch-card lg:col-span-7 bg-white p-8 md:p-10 rounded-3xl shadow-xl border border-blue-100 flex flex-col justify-center">
-              {submitted ? (
-                <div className="text-center py-12">
-                  <div className="w-16 h-16 bg-green-50 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl border border-green-100"><FaCheckCircle /></div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Message Sent!</h3>
-                  <p className="text-gray-600 text-sm max-w-sm mx-auto mb-6">Thank you for reaching out. I will get back to you as soon as possible.</p>
-                  <button onClick={() => setSubmitted(false)} className="px-6 py-2.5 rounded-xl font-medium text-xs text-white bg-blue-600 hover:bg-blue-700 transition">Send Another</button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  <h3 className="text-2xl font-bold text-gray-900 mb-2">Send a Message</h3>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">Your Name</label>
-                    <input type="text" required placeholder="John Doe" className="w-full px-4 py-3 rounded-2xl bg-[#f0f5fc]/50 border border-gray-200 text-sm focus:outline-none focus:border-blue-500 transition"/>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">Your Email</label>
-                    <input type="email" required placeholder="john@example.com" className="w-full px-4 py-3 rounded-2xl bg-[#f0f5fc]/50 border border-gray-200 text-sm focus:outline-none focus:border-blue-500 transition"/>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-semibold text-gray-700 mb-1.5">Message</label>
-                    <textarea rows={4} required placeholder="Tell me about your project..." className="w-full px-4 py-3 rounded-2xl bg-[#f0f5fc]/50 border border-gray-200 text-sm focus:outline-none focus:border-blue-500 transition resize-none"></textarea>
-                  </div>
-                  <button type="submit" onMouseMove={handleMouseMove} className="torch-card w-full py-3.5 rounded-2xl font-semibold text-sm text-white bg-gradient-to-b from-blue-500 to-blue-700 shadow-md border-t border-blue-400 flex items-center justify-center gap-2 transition">
-                    <span>Send Message</span> <FaPaperPlane size={12} />
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
+    </main>
   );
 }
